@@ -28,7 +28,16 @@ export const LoginPage: React.FC = () => {
       await signInWithGoogle();
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
-      setErrorMsg(msg.includes('popup-closed-by-user') ? 'Sign-in popup was closed before completing.' : msg);
+      if (msg.includes('unauthorized-domain')) {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setErrorMsg(
+          `Domain "${host}" is not yet authorized in Firebase. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains, then try again.`
+        );
+      } else if (msg.includes('popup-closed-by-user')) {
+        setErrorMsg('Sign-in popup was closed before completing.');
+      } else {
+        setErrorMsg(msg);
+      }
     } finally {
       setBusy(false);
     }

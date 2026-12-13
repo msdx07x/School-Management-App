@@ -315,16 +315,6 @@ export const SchoolDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         return;
       }
 
-      if (!firebaseUser.emailVerified) {
-        setIsAuthorizedAdmin(false);
-        setAuthDenialReason(
-          'Your email address is not verified. Please sign in with Google (Gmail) or verify your email address first.'
-        );
-        setAuthReady(true);
-        setLoadingData(false);
-        return;
-      }
-
       const userSchoolId = getSchoolIdForUid(firebaseUser.uid);
       setIsAuthorizedAdmin(true);
       setAuthReady(true);

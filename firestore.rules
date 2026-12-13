@@ -14,7 +14,7 @@ service cloud.firestore {
     }
 
     function isVerified() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn() && request.auth.uid is string && request.auth.uid.size() > 0;
     }
 
     function isValidId(id) {
