@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6fa;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  button, a, input, select, textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== PHONE MODE ADAPTIVE OVERRIDES ==================== */
+/* Allows Phone Mode to render true single-column mobile layouts even when opened on a desktop screen */
+.phone-mode-active .lg\:grid-cols-12,
+.phone-mode-active .lg\:grid-cols-5,
+.phone-mode-active .lg\:grid-cols-3,
+.phone-mode-active .lg\:grid-cols-2,
+.phone-mode-active .md\:grid-cols-3,
+.phone-mode-active .md\:grid-cols-2 {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.phone-mode-active .phone-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.phone-mode-active .lg\:col-span-7,
+.phone-mode-active .lg\:col-span-6,
+.phone-mode-active .lg\:col-span-5,
+.phone-mode-active .lg\:col-span-4,
+.phone-mode-active .lg\:col-span-8 {
+  grid-column: span 1 / span 1 !important;
+}
+
+.phone-mode-active .sm\:flex-row,
+.phone-mode-active .md\:flex-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+/* ==================== A4 4-UP RECEIPT PRINT SYSTEM ==================== */
+/* Exact A4 sheet: 210mm x 297mm. Margin: 6mm -> Printable area: 198mm x 285mm.
+   2 columns x 2 rows with crisp dashed cutting guides in center. */
+
+.a4-sheet-preview {
+  width: 210mm;
+  min-height: 297mm;
+  max-width: 100%;
+  background: #ffffff;
+  margin: 0 auto;
+  padding: 6mm;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 20px rgba(15, 37, 68, 0.08);
+}
+
+.a4-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 138mm);
+  width: 100%;
+  height: 276mm;
+  box-sizing: border-box;
+}
+
+.a4-receipt-slot {
+  box-sizing: border-box;
+  padding: 3.5mm;
+  height: 138mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background: #ffffff;
+}
+
+/* Cutting lines between the 4 equal slots */
+.a4-receipt-slot:nth-child(1) {
+  border-right: 1px dashed #64748b;
+  border-bottom: 1px dashed #64748b;
+}
+.a4-receipt-slot:nth-child(2) {
+  border-bottom: 1px dashed #64748b;
+}
+.a4-receipt-slot:nth-child(3) {
+  border-right: 1px dashed #64748b;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 6mm;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .phone-mode-active,
+  .pc-mode-shell {
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .a4-sheet-preview {
+    width: 198mm !important;
+    min-height: 282mm !important;
+    height: 282mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet-preview:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .a4-receipt-grid {
+    grid-template-columns: repeat(2, 99mm) !important;
+    grid-template-rows: repeat(2, 140mm) !important;
+    width: 198mm !important;
+    height: 280mm !important;
+  }
+
+  .a4-receipt-slot {
+    width: 99mm !important;
+    height: 140mm !important;
+    padding: 3.5mm !important;
+    overflow: hidden !important;
+  }
+}

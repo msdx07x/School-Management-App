@@ -1,0 +1,6 @@
+{
+  "name": "ScholarLedger — School Fee Management System",
+  "description": "Offline-first School Fee Management System with Firebase Cloud Firestore sync, student admissions, dynamic class-wise fee structures, 4-up A4 receipts, analytics, and automated backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
